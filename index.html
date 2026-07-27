@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade 10 Chemistry — Chapter 6: Environmental Chemistry II: Water</title>
+  <meta name="description" content="Interactive Chapter 6 website for Grade 10 Chemistry: Environmental Chemistry II: Water.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="home" class="antialiased">
+  <header class="sticky top-0 z-50 border-b border-sky-100/80 bg-white/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
+      <a href="index.html" class="flex items-center gap-3 font-black text-slate-900">
+        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-sky-500 to-teal-400 text-white shadow-lg shadow-sky-200">H₂O</span>
+        <span class="header-brand-text"><span class="block text-xs uppercase tracking-[0.22em] text-sky-700">Grade 10 Chemistry</span>Environmental Chemistry II: Water</span>
+      </a>
+      <button class="hamburger lg:hidden" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-wrapper" id="navWrapper">
+        <nav class="chapter-nav flex flex-wrap gap-2 text-sm font-bold text-slate-600" aria-label="Chapter pages">
+          <a data-nav="home" href="index.html" class="rounded-full px-3 py-2">Water World</a>
+          <a data-nav="properties" href="properties.html" class="rounded-full px-3 py-2">Properties</a>
+          <a data-nav="solvent" href="solvent.html" class="rounded-full px-3 py-2">Universal Solvent</a>
+          <a data-nav="hardness" href="hardness.html" class="rounded-full px-3 py-2">Hardness Lab</a>
+          <a data-nav="pollution" href="pollution.html" class="rounded-full px-3 py-2">Pollutants</a>
+          <a data-nav="assessment" href="assessment.html" class="rounded-full px-3 py-2">Assessment</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-grid relative overflow-hidden">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:py-16">
+        <div class="animate-in">
+          <span class="formula-chip">Chapter 6 • Water</span>
+          <h1 class="mt-6 text-4xl font-black leading-tight text-slate-950 sm:text-5xl lg:text-6xl">A visual, interactive guide to <span class="text-sky-600">Environmental Chemistry II: Water</span></h1>
+          <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-700">Explore Earth's water distribution, the polar structure of H₂O, water as a universal solvent, hardness and softening methods, pollutants, diseases, and MCQ practice from Section-A style questions.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="properties.html" class="btn-primary">Start learning</a>
+            <a href="assessment.html" class="btn-secondary">Jump to assessment</a>
+          </div>
+          <div class="mt-7 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-3xl bg-white/80 p-4 shadow-sm ring-1 ring-sky-100"><p class="text-3xl font-black text-sky-700">97%</p><p class="text-sm font-semibold text-slate-600">salt water</p></div>
+            <div class="rounded-3xl bg-white/80 p-4 shadow-sm ring-1 ring-sky-100"><p class="text-3xl font-black text-emerald-600">3%</p><p class="text-sm font-semibold text-slate-600">fresh water</p></div>
+            <div class="rounded-3xl bg-white/80 p-4 shadow-sm ring-1 ring-amber-100"><p class="text-3xl font-black text-amber-600">1%</p><p class="text-sm font-semibold text-slate-600">accessible</p></div>
+          </div>
+        </div>
+        <aside class="glass-card ripple animate-in rounded-[2rem] p-6">
+          <div class="relative z-10 grid place-items-center">
+            <div class="water-donut" aria-label="Earth water distribution donut chart showing 97% salt water and 3% fresh water"></div>
+          </div>
+          <div class="relative z-10 mt-6 rounded-3xl bg-white/80 p-5">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-sm font-black uppercase tracking-[0.18em] text-sky-700">Learning progress</p>
+                <p class="mt-1 text-slate-600" data-progress-detail>0/6 pages visited</p>
+              </div>
+              <div class="progress-ring" data-progress-ring><span data-progress-text>0%</span></div>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">Latest quiz score: <strong data-quiz-score>Not attempted</strong></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-12">
+      <div class="grid gap-8 lg:grid-cols-[.95fr_1.05fr] lg:items-start">
+        <article class="glass-card animate-in rounded-[2rem] p-6 lg:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="text-sm font-black uppercase tracking-[0.18em] text-sky-700">Water world intro</p>
+              <h2 class="mt-2 text-3xl font-black text-slate-950">100-drop model of Earth's water</h2>
+            </div>
+            <span class="rounded-full bg-amber-100 px-3 py-1 text-sm font-black text-amber-800">Only 1% accessible</span>
+          </div>
+          <p class="mt-4 leading-7 text-slate-700">The chapter's key statistic is intentionally hardcoded: <strong>97% salt water</strong> vs. <strong>3% fresh water</strong>, with <strong>only 1% accessible</strong>. In the model below, blue drops represent salt water, green drops represent fresh water, and the highlighted green drop represents accessible water.</p>
+          <div id="dropGrid" class="mt-6 rounded-3xl border border-sky-100 bg-white/75 p-4 leading-none" aria-label="100 drops showing water distribution"></div>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button data-focus="salt" class="btn-secondary">Focus: 97% salt</button>
+            <button data-focus="fresh" class="btn-secondary">Focus: 3% fresh</button>
+            <button data-focus="access" class="btn-secondary">Focus: 1% accessible</button>
+          </div>
+          <p id="distributionExplain" class="mt-4 rounded-2xl bg-sky-50 p-4 text-sky-900">Click a focus button to explain one part of the distribution.</p>
+        </article>
+
+        <div class="grid gap-6">
+          <article class="glass-card animate-in rounded-[2rem] p-6">
+            <p class="text-sm font-black uppercase tracking-[0.18em] text-teal-700">Chapter map</p>
+            <h2 class="mt-2 text-3xl font-black text-slate-950">What you will master</h2>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <a href="properties.html" class="rounded-3xl border border-sky-100 bg-white/80 p-5 hover:bg-sky-50"><strong class="text-sky-700">01</strong><h3 class="mt-2 font-black">Properties & structure</h3><p class="mt-1 text-sm text-slate-600">δ− oxygen, δ+ hydrogens, density, heat capacity, capillary action.</p></a>
+              <a href="solvent.html" class="rounded-3xl border border-sky-100 bg-white/80 p-5 hover:bg-sky-50"><strong class="text-sky-700">02</strong><h3 class="mt-2 font-black">Universal solvent</h3><p class="mt-1 text-sm text-slate-600">NaCl crystal separated by ion-dipole attractions.</p></a>
+              <a href="hardness.html" class="rounded-3xl border border-sky-100 bg-white/80 p-5 hover:bg-sky-50"><strong class="text-sky-700">03</strong><h3 class="mt-2 font-black">Hardness lab</h3><p class="mt-1 text-sm text-slate-600">Soap scum/lather and softening by boiling, Clark's Method, Na₂Ze.</p></a>
+              <a href="pollution.html" class="rounded-3xl border border-sky-100 bg-white/80 p-5 hover:bg-sky-50"><strong class="text-sky-700">04</strong><h3 class="mt-2 font-black">Pollutants & disease</h3><p class="mt-1 text-sm text-slate-600">Industrial Pb, Hg, Cd; eutrophication; nitrates; waterborne diseases.</p></a>
+            </div>
+          </article>
+
+          <article class="animate-in rounded-[2rem] border border-amber-200 bg-amber-50 p-6">
+            <p class="text-sm font-black uppercase tracking-[0.18em] text-amber-700">Environmental link</p>
+            <h2 class="mt-2 text-2xl font-black text-slate-950">Water pollution connects air, soil and life</h2>
+            <p class="mt-3 leading-7 text-slate-700">Keep this textbook statistic in view for cross-chapter revision: <strong>12km troposphere height</strong>. Pollutants may travel through air, settle into soil, and finally enter water bodies through runoff and leaching.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-sky-100 bg-white/70">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+      <p>Interactive textbook companion: Chapter 6, Environmental Chemistry II: Water.</p>
+      <p>Current page: <strong data-page-name>Water World</strong></p>
+    </div>
+  </footer>
+</body>
+</html>

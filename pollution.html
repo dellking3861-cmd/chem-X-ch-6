@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pollutants & Health — Chapter 6 Water</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="pollution" class="antialiased">
+  <header class="sticky top-0 z-50 border-b border-sky-100/80 bg-white/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
+      <a href="index.html" class="flex items-center gap-3 font-black text-slate-900"><span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-sky-500 to-teal-400 text-white shadow-lg shadow-sky-200">H₂O</span><span class="header-brand-text"><span class="block text-xs uppercase tracking-[0.22em] text-sky-700">Grade 10 Chemistry</span>Environmental Chemistry II: Water</span></a>
+      <button class="hamburger lg:hidden" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-wrapper" id="navWrapper">
+        <nav class="chapter-nav flex flex-wrap gap-2 text-sm font-bold text-slate-600" aria-label="Chapter pages">
+          <a data-nav="home" href="index.html" class="rounded-full px-3 py-2">Water World</a>
+          <a data-nav="properties" href="properties.html" class="rounded-full px-3 py-2">Properties</a>
+          <a data-nav="solvent" href="solvent.html" class="rounded-full px-3 py-2">Universal Solvent</a>
+          <a data-nav="hardness" href="hardness.html" class="rounded-full px-3 py-2">Hardness Lab</a>
+          <a data-nav="pollution" href="pollution.html" class="rounded-full px-3 py-2">Pollutants</a>
+          <a data-nav="assessment" href="assessment.html" class="rounded-full px-3 py-2">Assessment</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-10">
+    <section class="grid gap-8 lg:grid-cols-[1fr_.8fr] lg:items-end">
+      <div class="animate-in">
+        <span class="formula-chip">Pollutants & Health</span>
+        <h1 class="mt-5 text-4xl font-black leading-tight text-slate-950 sm:text-5xl">Trace water pollution from source to disease</h1>
+        <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-700">Industrial, household and agricultural wastes change water quality. Polluted water can carry toxic chemicals, nutrients, pathogens and disease-causing organisms.</p>
+      </div>
+      <aside class="glass-card animate-in rounded-[2rem] p-5">
+        <div class="flex items-center justify-between gap-4"><div><p class="text-sm font-black uppercase tracking-[0.18em] text-sky-700">Progress</p><p class="mt-1 text-slate-600" data-progress-detail>0/6 pages visited</p><p class="mt-1 text-sm text-slate-600">Quiz score: <strong data-quiz-score>Not attempted</strong></p></div><div class="progress-ring" data-progress-ring><span data-progress-text>0%</span></div></div>
+      </aside>
+    </section>
+
+    <section class="mt-10 grid gap-8 lg:grid-cols-[.95fr_1.05fr]">
+      <article class="glass-card animate-in rounded-[2rem] p-6 lg:p-8">
+        <p class="text-sm font-black uppercase tracking-[0.18em] text-rose-700">Waste gallery</p>
+        <h2 class="mt-2 text-3xl font-black text-slate-950">Tap a source of pollution</h2>
+        <div class="mt-6 grid gap-3 sm:grid-cols-3" role="tablist" aria-label="Waste categories">
+          <button data-waste="industrial" class="waste-tab active rounded-2xl bg-slate-950 px-4 py-3 font-black text-white">Industrial</button>
+          <button data-waste="household" class="waste-tab rounded-2xl bg-white px-4 py-3 font-black text-slate-700 ring-1 ring-sky-100">Household</button>
+          <button data-waste="agricultural" class="waste-tab rounded-2xl bg-white px-4 py-3 font-black text-slate-700 ring-1 ring-sky-100">Agricultural</button>
+        </div>
+
+        <div class="mt-6 rounded-[1.5rem] bg-white/80 p-5 ring-1 ring-sky-100">
+          <section data-waste-panel="industrial" class="waste-panel active">
+            <div class="flex flex-wrap items-center gap-2"><span class="formula-chip">Pb</span><span class="formula-chip">Hg</span><span class="formula-chip">Cd</span></div>
+            <h3 class="mt-4 text-2xl font-black text-slate-950">Industrial waste: heavy-metal toxicity</h3>
+            <p class="mt-3 leading-7 text-slate-700">Industrial effluents may contain lead (<strong>Pb</strong>), mercury (<strong>Hg</strong>) and cadmium (<strong>Cd</strong>). These toxic metals accumulate in living organisms and may damage the nervous system, kidneys, bones and other organs.</p>
+            <ul class="mt-4 grid gap-2 text-sm text-slate-700">
+              <li class="rounded-2xl bg-rose-50 p-3"><strong>Pb:</strong> poisoning, nervous-system effects, developmental harm.</li>
+              <li class="rounded-2xl bg-rose-50 p-3"><strong>Hg:</strong> toxic to brain and nerves; bioaccumulates in aquatic food chains.</li>
+              <li class="rounded-2xl bg-rose-50 p-3"><strong>Cd:</strong> kidney and bone damage risk.</li>
+            </ul>
+          </section>
+          <section data-waste-panel="household" class="waste-panel">
+            <div class="flex flex-wrap items-center gap-2"><span class="formula-chip">detergents</span><span class="formula-chip">phosphates</span><span class="formula-chip">eutrophication</span></div>
+            <h3 class="mt-4 text-2xl font-black text-slate-950">Household waste: detergents and eutrophication</h3>
+            <p class="mt-3 leading-7 text-slate-700">Domestic sewage and detergents introduce organic matter and nutrients. Phosphate-rich detergents stimulate rapid algal growth. When algae die and decay, dissolved oxygen decreases, harming fish and aquatic life.</p>
+            <div class="mt-4 rounded-2xl bg-emerald-50 p-4 text-emerald-900"><strong>Key term:</strong> eutrophication = nutrient enrichment of water leading to algal blooms and oxygen depletion.</div>
+          </section>
+          <section data-waste-panel="agricultural" class="waste-panel">
+            <div class="flex flex-wrap items-center gap-2"><span class="formula-chip">leaching</span><span class="formula-chip">nitrates</span><span class="formula-chip">runoff</span></div>
+            <h3 class="mt-4 text-2xl font-black text-slate-950">Agricultural waste: leaching and nitrates</h3>
+            <p class="mt-3 leading-7 text-slate-700">Fertilizers, pesticides and animal wastes are washed by rainwater into rivers, lakes and underground water. Nitrates may leach through soil, contaminate drinking water and contribute to eutrophication.</p>
+            <div class="mt-4 rounded-2xl bg-amber-50 p-4 text-amber-900"><strong>Pathway:</strong> field → leaching/runoff → groundwater or surface water → drinking supply and aquatic ecosystems.</div>
+          </section>
+        </div>
+      </article>
+
+      <article class="glass-card animate-in rounded-[2rem] p-6 lg:p-8">
+        <p class="text-sm font-black uppercase tracking-[0.18em] text-sky-700">Prevention lens</p>
+        <h2 class="mt-2 text-3xl font-black text-slate-950">From pollutant to protection</h2>
+        <div class="mt-6 grid gap-4">
+          <div class="rounded-3xl bg-white/80 p-5 ring-1 ring-sky-100"><h3 class="font-black text-slate-950">Treat before discharge</h3><p class="mt-2 text-sm leading-6 text-slate-600">Industrial effluents should be treated to remove toxic metals, neutralize acidity/alkalinity and reduce chemical oxygen demand.</p></div>
+          <div class="rounded-3xl bg-white/80 p-5 ring-1 ring-sky-100"><h3 class="font-black text-slate-950">Manage sewage and detergents</h3><p class="mt-2 text-sm leading-6 text-slate-600">Proper sewage treatment and low-phosphate detergents reduce eutrophication and pathogenic contamination.</p></div>
+          <div class="rounded-3xl bg-white/80 p-5 ring-1 ring-sky-100"><h3 class="font-black text-slate-950">Control farm runoff</h3><p class="mt-2 text-sm leading-6 text-slate-600">Use fertilizers carefully, create buffer strips near waterways, and prevent pesticide/nitrate leaching.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="mt-12">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-sm font-black uppercase tracking-[0.18em] text-sky-700">Disease encyclopedia</p>
+          <h2 class="mt-2 text-3xl font-black text-slate-950">Flip cards: causes and symptoms</h2>
+        </div>
+        <p class="rounded-full bg-white/80 px-4 py-2 text-sm font-bold text-slate-600 ring-1 ring-sky-100">Click or press Enter on a card</p>
+      </div>
+      <div class="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <article class="flip-card animate-in" tabindex="0" aria-label="Flip card for Cholera">
+          <div class="flip-inner">
+            <div class="flip-front"><div class="text-5xl">🦠</div><h3 class="mt-4 text-2xl font-black text-slate-950">Cholera</h3><p class="mt-3 text-slate-600">A serious waterborne bacterial disease.</p><p class="mt-6 text-sm font-black text-sky-700">Tap to flip</p></div>
+            <div class="flip-back"><h3 class="text-2xl font-black">Cholera</h3><p class="mt-4"><strong>Cause:</strong> contaminated water carrying <em>Vibrio cholerae</em>.</p><p class="mt-3"><strong>Symptoms:</strong> severe watery diarrhoea, vomiting, dehydration, weakness and cramps.</p></div>
+          </div>
+        </article>
+        <article class="flip-card animate-in" tabindex="0" aria-label="Flip card for Typhoid">
+          <div class="flip-inner">
+            <div class="flip-front"><div class="text-5xl">🌡️</div><h3 class="mt-4 text-2xl font-black text-slate-950">Typhoid</h3><p class="mt-3 text-slate-600">Spread by contaminated water or food.</p><p class="mt-6 text-sm font-black text-sky-700">Tap to flip</p></div>
+            <div class="flip-back"><h3 class="text-2xl font-black">Typhoid</h3><p class="mt-4"><strong>Cause:</strong> water/food contaminated with <em>Salmonella typhi</em>.</p><p class="mt-3"><strong>Symptoms:</strong> prolonged fever, headache, abdominal pain, weakness, loss of appetite and diarrhoea or constipation.</p></div>
+          </div>
+        </article>
+        <article class="flip-card animate-in" tabindex="0" aria-label="Flip card for Hepatitis">
+          <div class="flip-inner">
+            <div class="flip-front"><div class="text-5xl">🧬</div><h3 class="mt-4 text-2xl font-black text-slate-950">Hepatitis</h3><p class="mt-3 text-slate-600">Inflammation of the liver; some types spread through contaminated water.</p><p class="mt-6 text-sm font-black text-sky-700">Tap to flip</p></div>
+            <div class="flip-back"><h3 class="text-2xl font-black">Hepatitis</h3><p class="mt-4"><strong>Cause:</strong> viral infection; Hepatitis A/E may spread through contaminated water.</p><p class="mt-3"><strong>Symptoms:</strong> fever, nausea, fatigue, abdominal discomfort, dark urine and yellowing of eyes/skin.</p></div>
+          </div>
+        </article>
+        <article class="flip-card animate-in" tabindex="0" aria-label="Flip card for Jaundice">
+          <div class="flip-inner">
+            <div class="flip-front"><div class="text-5xl">🟡</div><h3 class="mt-4 text-2xl font-black text-slate-950">Jaundice</h3><p class="mt-3 text-slate-600">A condition often linked with liver infection or damage.</p><p class="mt-6 text-sm font-black text-sky-700">Tap to flip</p></div>
+            <div class="flip-back"><h3 class="text-2xl font-black">Jaundice</h3><p class="mt-4"><strong>Cause:</strong> buildup of bile pigments; may occur with hepatitis from contaminated water.</p><p class="mt-3"><strong>Symptoms:</strong> yellow skin/eyes, dark urine, pale stool, fatigue, fever and loss of appetite.</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-12 border-t border-sky-100 bg-white/70">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between"><p>Chapter 6 interactive website.</p><p>Current page: <strong data-page-name>Pollutants & Health</strong></p></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universal Solvent — Chapter 6 Water</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="solvent" class="antialiased">
+  <header class="sticky top-0 z-50 border-b border-sky-100/80 bg-white/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
+      <a href="index.html" class="flex items-center gap-3 font-black text-slate-900"><span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-sky-500 to-teal-400 text-white shadow-lg shadow-sky-200">H₂O</span><span class="header-brand-text"><span class="block text-xs uppercase tracking-[0.22em] text-sky-700">Grade 10 Chemistry</span>Environmental Chemistry II: Water</span></a>
+      <button class="hamburger lg:hidden" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-wrapper" id="navWrapper">
+        <nav class="chapter-nav flex flex-wrap gap-2 text-sm font-bold text-slate-600" aria-label="Chapter pages">
+          <a data-nav="home" href="index.html" class="rounded-full px-3 py-2">Water World</a>
+          <a data-nav="properties" href="properties.html" class="rounded-full px-3 py-2">Properties</a>
+          <a data-nav="solvent" href="solvent.html" class="rounded-full px-3 py-2">Universal Solvent</a>
+          <a data-nav="hardness" href="hardness.html" class="rounded-full px-3 py-2">Hardness Lab</a>
+          <a data-nav="pollution" href="pollution.html" class="rounded-full px-3 py-2">Pollutants</a>
+          <a data-nav="assessment" href="assessment.html" class="rounded-full px-3 py-2">Assessment</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-10">
+    <section class="grid gap-8 lg:grid-cols-[1fr_.8fr] lg:items-end">
+      <div class="animate-in">
+        <span class="formula-chip">Universal Solvent</span>
+        <h1 class="mt-5 text-4xl font-black leading-tight text-slate-950 sm:text-5xl">Watch water pull apart a salt crystal</h1>
+        <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-700">Because H₂O is polar, it attracts ions in NaCl. The <strong>δ− oxygen</strong> end faces <strong>Na⁺</strong>, while the <strong>δ+ hydrogen</strong> ends face <strong>Cl⁻</strong>. These ion-dipole attractions hydrate and separate the ions.</p>
+      </div>
+      <aside class="glass-card animate-in rounded-[2rem] p-5">
+        <div class="flex items-center justify-between gap-4"><div><p class="text-sm font-black uppercase tracking-[0.18em] text-sky-700">Progress</p><p class="mt-1 text-slate-600" data-progress-detail>0/6 pages visited</p><p class="mt-1 text-sm text-slate-600">Quiz score: <strong data-quiz-score>Not attempted</strong></p></div><div class="progress-ring" data-progress-ring><span data-progress-text>0%</span></div></div>
+      </aside>
+    </section>
+
+    <section class="mt-10 grid gap-8 lg:grid-cols-[1.1fr_.9fr]">
+      <article class="glass-card animate-in rounded-[2rem] p-4 sm:p-6 lg:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-black uppercase tracking-[0.18em] text-sky-700">Animation lab</p>
+            <h2 class="mt-2 text-3xl font-black text-slate-950">Ion-dipole forces in action</h2>
+          </div>
+          <div class="flex gap-2"><button id="dissolveBtn" class="btn-primary">Dissolve NaCl</button><button id="resetDissolve" class="btn-secondary">Reset</button></div>
+        </div>
+
+        <div id="solventStage" class="solvent-stage mt-6" aria-label="Animation showing water molecules dissolving sodium chloride">
+          <div class="force-line" style="left:50%;top:10%;transform:rotate(0deg)"></div>
+          <div class="force-line" style="left:20%;top:30%;transform:rotate(54deg)"></div>
+          <div class="force-line" style="right:20%;top:30%;transform:rotate(-54deg)"></div>
+
+          <div class="salt-crystal" aria-label="NaCl crystal lattice">
+            <span data-ion class="ion na">Na⁺</span>
+            <span data-ion class="ion cl">Cl⁻</span>
+            <span data-ion class="ion na">Na⁺</span>
+            <span data-ion class="ion cl">Cl⁻</span>
+            <span data-ion class="ion na">Na⁺</span>
+            <span data-ion class="ion cl">Cl⁻</span>
+            <span data-ion class="ion na">Na⁺</span>
+            <span data-ion class="ion cl">Cl⁻</span>
+            <span data-ion class="ion na">Na⁺</span>
+          </div>
+
+          <div data-water class="solvent-water" style="left:14%;top:12%;transform:rotate(20deg)"><span class="wo">δ−</span><span class="wh h1">δ+</span><span class="wh h2">δ+</span></div>
+          <div data-water class="solvent-water" style="right:14%;top:13%;transform:rotate(-30deg)"><span class="wo">δ−</span><span class="wh h1">δ+</span><span class="wh h2">δ+</span></div>
+          <div data-water class="solvent-water" style="left:12%;bottom:16%;transform:rotate(-20deg)"><span class="wo">δ−</span><span class="wh h1">δ+</span><span class="wh h2">δ+</span></div>
+          <div data-water class="solvent-water" style="right:12%;bottom:15%;transform:rotate(40deg)"><span class="wo">δ−</span><span class="wh h1">δ+</span><span class="wh h2">δ+</span></div>
+          <div data-water class="solvent-water" style="left:46%;top:7%;transform:rotate(0deg)"><span class="wo">δ−</span><span class="wh h1">δ+</span><span class="wh h2">δ+</span></div>
+          <div data-water class="solvent-water" style="left:46%;bottom:7%;transform:rotate(180deg)"><span class="wo">δ−</span><span class="wh h1">δ+</span><span class="wh h2">δ+</span></div>
+          <div data-water class="solvent-water" style="left:4%;top:43%;transform:rotate(90deg)"><span class="wo">δ−</span><span class="wh h1">δ+</span><span class="wh h2">δ+</span></div>
+          <div data-water class="solvent-water" style="right:4%;top:43%;transform:rotate(-90deg)"><span class="wo">δ−</span><span class="wh h1">δ+</span><span class="wh h2">δ+</span></div>
+        </div>
+
+        <p id="solventStatus" class="mt-5 rounded-2xl bg-white/85 p-4 text-slate-700 ring-1 ring-sky-100">Ready: water molecules are approaching the NaCl crystal.</p>
+      </article>
+
+      <aside class="grid gap-6">
+        <article class="glass-card animate-in rounded-[2rem] p-6">
+          <p class="text-sm font-black uppercase tracking-[0.18em] text-teal-700">Equation</p>
+          <h2 class="mt-2 text-3xl font-black text-slate-950">Dissociation</h2>
+          <p class="mt-4 rounded-2xl bg-slate-950 p-4 font-mono text-sm text-sky-100">NaCl(s) → Na⁺(aq) + Cl⁻(aq)</p>
+          <ul class="mt-5 space-y-3 text-sm leading-6 text-slate-700">
+            <li><strong>1.</strong> Water molecules collide with the ionic crystal.</li>
+            <li><strong>2.</strong> Ion-dipole forces weaken attractions inside the lattice.</li>
+            <li><strong>3.</strong> Na⁺ and Cl⁻ become surrounded by water molecules, forming hydrated ions.</li>
+          </ul>
+        </article>
+
+        <article class="animate-in rounded-[2rem] border border-emerald-200 bg-emerald-50 p-6">
+          <p class="text-sm font-black uppercase tracking-[0.18em] text-emerald-700">Why “universal”?</p>
+          <p class="mt-3 leading-7 text-slate-700">Water dissolves many ionic and polar substances because its polar molecules can surround charged or partially charged particles. It does not dissolve every substance, but it is called a universal solvent because it dissolves more substances than most common liquids.</p>
+        </article>
+
+        <article class="animate-in rounded-[2rem] border border-sky-100 bg-white/80 p-6">
+          <h3 class="font-black text-slate-950">Next lab connection</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Dissolved Ca²⁺ and Mg²⁺ ions are responsible for hardness. In the next page, test why soap forms scum in hard water.</p>
+          <a href="hardness.html" class="mt-4 inline-flex font-black text-sky-700">Go to hardness lab →</a>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="mt-12 border-t border-sky-100 bg-white/70">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between"><p>Chapter 6 interactive website.</p><p>Current page: <strong data-page-name>Universal Solvent</strong></p></div>
+  </footer>
+</body>
+</html>

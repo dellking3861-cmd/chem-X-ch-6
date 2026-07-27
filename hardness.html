@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardness & Softening — Chapter 6 Water</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="hardness" class="antialiased">
+  <header class="sticky top-0 z-50 border-b border-sky-100/80 bg-white/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
+      <a href="index.html" class="flex items-center gap-3 font-black text-slate-900"><span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-sky-500 to-teal-400 text-white shadow-lg shadow-sky-200">H₂O</span><span class="header-brand-text"><span class="block text-xs uppercase tracking-[0.22em] text-sky-700">Grade 10 Chemistry</span>Environmental Chemistry II: Water</span></a>
+      <button class="hamburger lg:hidden" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-wrapper" id="navWrapper">
+        <nav class="chapter-nav flex flex-wrap gap-2 text-sm font-bold text-slate-600" aria-label="Chapter pages">
+          <a data-nav="home" href="index.html" class="rounded-full px-3 py-2">Water World</a>
+          <a data-nav="properties" href="properties.html" class="rounded-full px-3 py-2">Properties</a>
+          <a data-nav="solvent" href="solvent.html" class="rounded-full px-3 py-2">Universal Solvent</a>
+          <a data-nav="hardness" href="hardness.html" class="rounded-full px-3 py-2">Hardness Lab</a>
+          <a data-nav="pollution" href="pollution.html" class="rounded-full px-3 py-2">Pollutants</a>
+          <a data-nav="assessment" href="assessment.html" class="rounded-full px-3 py-2">Assessment</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-10">
+    <section class="grid gap-8 lg:grid-cols-[1fr_.8fr] lg:items-end">
+      <div class="animate-in">
+        <span class="formula-chip">Hardness & Softening</span>
+        <h1 class="mt-5 text-4xl font-black leading-tight text-slate-950 sm:text-5xl">Test soap lather and remove Ca²⁺ / Mg²⁺</h1>
+        <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-700">Hard water contains calcium and magnesium ions. These ions waste soap by forming insoluble scum. Softening removes or exchanges <strong>Ca²⁺</strong> and <strong>Mg²⁺</strong>.</p>
+      </div>
+      <aside class="glass-card animate-in rounded-[2rem] p-5">
+        <div class="flex items-center justify-between gap-4"><div><p class="text-sm font-black uppercase tracking-[0.18em] text-sky-700">Progress</p><p class="mt-1 text-slate-600" data-progress-detail>0/6 pages visited</p><p class="mt-1 text-sm text-slate-600">Quiz score: <strong data-quiz-score>Not attempted</strong></p></div><div class="progress-ring" data-progress-ring><span data-progress-text>0%</span></div></div>
+      </aside>
+    </section>
+
+    <section class="mt-10 grid gap-8 lg:grid-cols-[.95fr_1.05fr]">
+      <article class="glass-card animate-in rounded-[2rem] p-6 lg:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-black uppercase tracking-[0.18em] text-sky-700">Hard vs. soft toggle</p>
+            <h2 class="mt-2 text-3xl font-black text-slate-950">Add soap experiment</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button data-water-mode="hard" class="btn-secondary">Hard water</button>
+            <button data-water-mode="soft" class="btn-secondary">Soft water</button>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-6 lg:grid-cols-[.9fr_1fr] lg:items-center">
+          <div class="beaker" aria-label="Beaker showing soap effect in hard or soft water">
+            <div id="waterFill" class="water-fill hard"></div>
+            <div id="soapEffect" class="soap-effect"></div>
+            <div class="absolute left-4 top-6 z-10 rounded-full bg-white/80 px-3 py-1 text-xs font-black text-slate-700" id="waterModeLabel">Hard water: Ca²⁺ / Mg²⁺ present</div>
+          </div>
+          <div>
+            <button id="addSoap" class="btn-primary">Add soap</button>
+            <p id="soapText" class="mt-4 rounded-2xl bg-white/85 p-4 leading-7 text-slate-700 ring-1 ring-sky-100">Click “Add soap” to test lather formation.</p>
+            <div class="mt-5 rounded-2xl bg-rose-50 p-4 text-sm leading-6 text-rose-900 ring-1 ring-rose-100"><strong>Hard-water clue:</strong> soap reacts with Ca²⁺/Mg²⁺ to form scum, so more soap is needed before lather appears.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="glass-card animate-in rounded-[2rem] p-6 lg:p-8">
+        <p class="text-sm font-black uppercase tracking-[0.18em] text-teal-700">Softening simulator</p>
+        <h2 class="mt-2 text-3xl font-black text-slate-950">Choose a treatment method</h2>
+        <p class="mt-4 leading-7 text-slate-700">Start with a sample containing temporary and permanent hardness. Select a method to see what it removes and the reaction to memorize.</p>
+
+        <div class="mt-5 flex flex-wrap gap-2" aria-label="Hardness ions in sample">
+          <span data-ion-badge="calcium" class="ion-badge">Ca²⁺</span>
+          <span data-ion-badge="magnesium" class="ion-badge">Mg²⁺</span>
+          <span data-ion-badge="temporary" class="ion-badge">Temporary hardness</span>
+          <span data-ion-badge="permanent" class="ion-badge">Permanent hardness</span>
+        </div>
+        <p id="softeningStatus" class="mt-4 rounded-2xl bg-white/80 p-4 text-slate-700 ring-1 ring-sky-100">Hardness ions are still present. Choose a softening method.</p>
+
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          <button data-method="boiling" class="method-btn rounded-2xl border border-sky-200 bg-white p-4 text-left font-black text-slate-800 hover:bg-sky-50">Boiling</button>
+          <button data-method="clark" class="method-btn rounded-2xl border border-sky-200 bg-white p-4 text-left font-black text-slate-800 hover:bg-sky-50">Clark's Method<br><span class="text-sm font-semibold text-slate-500">add slaked lime</span></button>
+          <button data-method="zeolite" class="method-btn rounded-2xl border border-sky-200 bg-white p-4 text-left font-black text-slate-800 hover:bg-sky-50">Sodium zeolite<br><span class="text-sm font-semibold text-slate-500">Na₂Ze / Na2Ze</span></button>
+          <button data-method="carbonate" class="method-btn rounded-2xl border border-sky-200 bg-white p-4 text-left font-black text-slate-800 hover:bg-sky-50">Washing soda<br><span class="text-sm font-semibold text-slate-500">Na₂CO₃ / Na2CO3</span></button>
+        </div>
+
+        <div id="softeningResult" class="mt-6 rounded-[1.5rem] bg-sky-50 p-5 text-slate-700 ring-1 ring-sky-100">
+          <p>Select a softening method to view the explanation and equation.</p>
+        </div>
+        <button id="resetSoftening" class="btn-secondary mt-4">Reset simulator</button>
+      </article>
+    </section>
+
+    <section class="mt-10 grid gap-6 lg:grid-cols-3">
+      <article class="animate-in rounded-[2rem] border border-sky-100 bg-white/80 p-6">
+        <h3 class="text-xl font-black text-slate-950">Temporary hardness</h3>
+        <p class="mt-3 text-sm leading-6 text-slate-600">Due to bicarbonates of calcium and magnesium. Formula to recognize: <span class="formula-chip mt-2">Ca(HCO₃)₂</span> <span class="formula-chip mt-2">plain: Ca(HCO3)2</span></p>
+      </article>
+      <article class="animate-in rounded-[2rem] border border-sky-100 bg-white/80 p-6">
+        <h3 class="text-xl font-black text-slate-950">Permanent hardness</h3>
+        <p class="mt-3 text-sm leading-6 text-slate-600">Due to chlorides and sulphates of Ca²⁺ and Mg²⁺. It is not removed by boiling; use <strong>Na₂CO₃</strong> or <strong>Na₂Ze</strong>.</p>
+      </article>
+      <article class="animate-in rounded-[2rem] border border-sky-100 bg-white/80 p-6">
+        <h3 class="text-xl font-black text-slate-950">Exam tip</h3>
+        <p class="mt-3 text-sm leading-6 text-slate-600">For “Removal of permanent hardness,” write the cause, name the method, give the formula <strong>Na2CO3</strong> or <strong>Na2Ze</strong>, and include the precipitation or ion-exchange equation.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="mt-12 border-t border-sky-100 bg-white/70">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between"><p>Chapter 6 interactive website.</p><p>Current page: <strong data-page-name>Hardness Lab</strong></p></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Properties & Structure — Chapter 6 Water</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="properties" class="antialiased">
+  <header class="sticky top-0 z-50 border-b border-sky-100/80 bg-white/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
+      <a href="index.html" class="flex items-center gap-3 font-black text-slate-900"><span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-sky-500 to-teal-400 text-white shadow-lg shadow-sky-200">H₂O</span><span class="header-brand-text"><span class="block text-xs uppercase tracking-[0.22em] text-sky-700">Grade 10 Chemistry</span>Environmental Chemistry II: Water</span></a>
+      <button class="hamburger lg:hidden" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-wrapper" id="navWrapper">
+        <nav class="chapter-nav flex flex-wrap gap-2 text-sm font-bold text-slate-600" aria-label="Chapter pages">
+          <a data-nav="home" href="index.html" class="rounded-full px-3 py-2">Water World</a>
+          <a data-nav="properties" href="properties.html" class="rounded-full px-3 py-2">Properties</a>
+          <a data-nav="solvent" href="solvent.html" class="rounded-full px-3 py-2">Universal Solvent</a>
+          <a data-nav="hardness" href="hardness.html" class="rounded-full px-3 py-2">Hardness Lab</a>
+          <a data-nav="pollution" href="pollution.html" class="rounded-full px-3 py-2">Pollutants</a>
+          <a data-nav="assessment" href="assessment.html" class="rounded-full px-3 py-2">Assessment</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-10">
+    <section class="grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-start">
+      <div class="animate-in">
+        <span class="formula-chip">Properties & Structure</span>
+        <h1 class="mt-5 text-4xl font-black leading-tight text-slate-950 sm:text-5xl">Why water behaves differently from many liquids</h1>
+        <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-700">Water molecules are polar because oxygen attracts shared electrons more strongly than hydrogen. This makes oxygen partially negative (<strong>δ−</strong>) and the hydrogens partially positive (<strong>δ+</strong>), producing hydrogen bonding and unusual properties.</p>
+      </div>
+      <aside class="glass-card animate-in rounded-[2rem] p-5">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-black uppercase tracking-[0.18em] text-sky-700">Progress</p>
+            <p class="mt-1 text-slate-600" data-progress-detail>0/6 pages visited</p>
+            <p class="mt-1 text-sm text-slate-600">Quiz score: <strong data-quiz-score>Not attempted</strong></p>
+          </div>
+          <div class="progress-ring" data-progress-ring><span data-progress-text>0%</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="mt-10 grid gap-8 lg:grid-cols-[.95fr_1.05fr]">
+      <article class="glass-card animate-in rounded-[2rem] p-6 lg:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-black uppercase tracking-[0.18em] text-rose-700">Molecular viewer</p>
+            <h2 class="mt-2 text-3xl font-black text-slate-950">Polar covalent H₂O</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="rotateMolecule" class="btn-secondary">Rotate</button>
+            <button id="togglePairs" class="btn-secondary">Show lone pairs</button>
+          </div>
+        </div>
+        <div class="molecule-stage mt-6 rounded-[2rem] bg-gradient-to-br from-white to-sky-50 p-4">
+          <div id="molecule" class="molecule" aria-label="CSS molecule viewer for water showing oxygen delta negative and hydrogens delta positive">
+            <div class="bond left"></div>
+            <div class="bond right"></div>
+            <div class="atom o">O</div>
+            <div class="atom h left">H</div>
+            <div class="atom h right">H</div>
+            <span class="charge-label charge-o">δ−</span>
+            <span class="charge-label charge-h-left">δ+</span>
+            <span class="charge-label charge-h-right">δ+</span>
+            <span class="lone-pair lp1"></span>
+            <span class="lone-pair lp2"></span>
+            <span class="lone-pair lp3"></span>
+            <span class="lone-pair lp4"></span>
+          </div>
+        </div>
+        <div class="mt-5 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-2xl bg-white/80 p-4 ring-1 ring-sky-100"><p class="text-sm font-bold text-slate-500">Bond type</p><p class="mt-1 font-black text-slate-900">Polar covalent</p></div>
+          <div class="rounded-2xl bg-white/80 p-4 ring-1 ring-sky-100"><p class="text-sm font-bold text-slate-500">Oxygen</p><p class="mt-1 font-black text-rose-700">δ−</p></div>
+          <div class="rounded-2xl bg-white/80 p-4 ring-1 ring-sky-100"><p class="text-sm font-bold text-slate-500">Hydrogen</p><p class="mt-1 font-black text-sky-700">δ+</p></div>
+        </div>
+      </article>
+
+      <article class="glass-card animate-in rounded-[2rem] p-6 lg:p-8">
+        <p class="text-sm font-black uppercase tracking-[0.18em] text-sky-700">Interactive list</p>
+        <h2 class="mt-2 text-3xl font-black text-slate-950">Key properties to remember</h2>
+        <div class="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Water properties">
+          <button data-property="density" class="tab-btn active rounded-full border border-sky-200 bg-sky-600 px-4 py-2 text-sm font-black text-white">Maximum density</button>
+          <button data-property="heat" class="tab-btn rounded-full border border-sky-200 bg-white px-4 py-2 text-sm font-black text-slate-700">Heat capacity</button>
+          <button data-property="capillary" class="tab-btn rounded-full border border-sky-200 bg-white px-4 py-2 text-sm font-black text-slate-700">Capillary action</button>
+          <button data-property="bonding" class="tab-btn rounded-full border border-sky-200 bg-white px-4 py-2 text-sm font-black text-slate-700">Hydrogen bonding</button>
+        </div>
+
+        <div class="mt-6 rounded-[1.5rem] bg-white/80 p-5 ring-1 ring-sky-100">
+          <section data-property-panel="density" class="property-panel active">
+            <h3 class="text-2xl font-black text-slate-950">Maximum density at 4°C</h3>
+            <p class="mt-3 leading-7 text-slate-700">Water has maximum density at <strong>4°C</strong> (<strong>4∘C</strong>). Ice is less dense than liquid water, so it floats and insulates water below, allowing aquatic life to survive in cold seasons.</p>
+            <div class="mt-4 rounded-2xl bg-sky-50 p-4 text-sky-900"><strong>Exam phrase:</strong> “Water expands when it freezes; ice floats on liquid water.”</div>
+          </section>
+          <section data-property-panel="heat" class="property-panel">
+            <h3 class="text-2xl font-black text-slate-950">High heat capacity</h3>
+            <p class="mt-3 leading-7 text-slate-700">Water absorbs a large amount of heat before its temperature changes. The textbook value requested for this module is hardcoded as <code class="rounded bg-slate-100 px-2 py-1 font-mono">4.2 J.Kg−1K−1</code>.</p>
+            <div class="mt-4 rounded-2xl bg-sky-50 p-4 text-sky-900"><strong>Daily-life link:</strong> oceans moderate climate by absorbing and releasing heat slowly.</div>
+          </section>
+          <section data-property-panel="capillary" class="property-panel">
+            <h3 class="text-2xl font-black text-slate-950">Capillary action in plants</h3>
+            <p class="mt-3 leading-7 text-slate-700">Adhesion between water and xylem walls plus cohesion among water molecules helps water rise in narrow tubes. This supports transport of water and dissolved minerals from roots to leaves.</p>
+            <div class="mt-4 h-36 rounded-2xl bg-gradient-to-t from-emerald-100 to-white p-4">
+              <div class="mx-auto h-full w-8 rounded-t-full bg-emerald-600/20 ring-2 ring-emerald-600/30"><div class="h-4/5 rounded-t-full bg-gradient-to-t from-sky-500 to-sky-200"></div></div>
+            </div>
+          </section>
+          <section data-property-panel="bonding" class="property-panel">
+            <h3 class="text-2xl font-black text-slate-950">Hydrogen bonding</h3>
+            <p class="mt-3 leading-7 text-slate-700">The δ+ hydrogen of one water molecule attracts the δ− oxygen of another. Hydrogen bonding explains high boiling point, surface tension, and many properties that make water essential for life.</p>
+            <div class="mt-4 flex flex-wrap gap-2"><span class="formula-chip">δ+H···Oδ−</span><span class="formula-chip">cohesion</span><span class="formula-chip">surface tension</span></div>
+          </section>
+        </div>
+      </article>
+    </section>
+
+    <section class="mt-10 grid gap-6 md:grid-cols-3">
+      <article class="animate-in rounded-[2rem] border border-sky-100 bg-white/80 p-6"><h3 class="font-black text-slate-950">Remember</h3><p class="mt-2 text-sm leading-6 text-slate-600">Polarity is the foundation: it helps water dissolve ionic compounds, form hydrogen bonds, and show high surface tension.</p></article>
+      <article class="animate-in rounded-[2rem] border border-sky-100 bg-white/80 p-6"><h3 class="font-black text-slate-950">Formula check</h3><p class="mt-2 text-sm leading-6 text-slate-600">Write water as H₂O; label oxygen as δ− and each hydrogen as δ+ in structure diagrams.</p></article>
+      <article class="animate-in rounded-[2rem] border border-sky-100 bg-white/80 p-6"><h3 class="font-black text-slate-950">Next</h3><p class="mt-2 text-sm leading-6 text-slate-600">Use polarity to understand how water separates NaCl into hydrated ions.</p><a href="solvent.html" class="mt-4 inline-flex font-black text-sky-700">Go to solvent animation →</a></article>
+    </section>
+  </main>
+
+  <footer class="mt-12 border-t border-sky-100 bg-white/70">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between"><p>Chapter 6 interactive website.</p><p>Current page: <strong data-page-name>Properties</strong></p></div>
+  </footer>
+</body>
+</html>
